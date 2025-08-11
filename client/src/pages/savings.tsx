@@ -61,13 +61,15 @@ export default function Savings() {
 
   if (!user) return null;
 
-  const getProgressPercentage = (current: string, target: string) => {
+  const getProgressPercentage = (current: string | null, target: string | null) => {
+    if (!current || !target) return 0;
     const currentAmount = parseFloat(current);
     const targetAmount = parseFloat(target);
     return Math.min((currentAmount / targetAmount) * 100, 100);
   };
 
-  const getRemainingAmount = (current: string, target: string) => {
+  const getRemainingAmount = (current: string | null, target: string | null) => {
+    if (!current || !target) return 0;
     const currentAmount = parseFloat(current);
     const targetAmount = parseFloat(target);
     return Math.max(targetAmount - currentAmount, 0);
@@ -107,7 +109,7 @@ export default function Savings() {
                     <div>
                       <p className="text-neutral-600 text-sm font-medium">Total Savings</p>
                       <p className="text-2xl font-bold text-neutral-900 mt-2" data-testid="text-total-savings">
-                        ₦{parseFloat(user.savingsBalance || '0').toLocaleString()}
+                        ₦{parseFloat(user?.savingsBalance || '0').toLocaleString()}
                       </p>
                       <p className="text-xs text-tasiri-green mt-1 font-medium">5.2% APY</p>
                     </div>
@@ -127,7 +129,7 @@ export default function Savings() {
                         {savingsGoals.length}
                       </p>
                       <p className="text-xs text-tasiri-blue mt-1 font-medium">
-                        {savingsGoals.filter(goal => parseFloat(goal.currentAmount) >= parseFloat(goal.targetAmount)).length} completed
+                        {savingsGoals.filter(goal => parseFloat(goal.currentAmount || '0') >= parseFloat(goal.targetAmount || '0')).length} completed
                       </p>
                     </div>
                     <div className="w-12 h-12 bg-tasiri-blue bg-opacity-10 rounded-xl flex items-center justify-center">
@@ -143,7 +145,7 @@ export default function Savings() {
                     <div>
                       <p className="text-neutral-600 text-sm font-medium">Investments</p>
                       <p className="text-2xl font-bold text-neutral-900 mt-2" data-testid="text-total-investments">
-                        ₦{parseFloat(user.investmentBalance || '0').toLocaleString()}
+                        ₦{parseFloat(user?.investmentBalance || '0').toLocaleString()}
                       </p>
                       <p className="text-xs text-tasiri-purple mt-1 font-medium">+8.7% return</p>
                     </div>
@@ -207,14 +209,14 @@ export default function Savings() {
                               </div>
                             </div>
                             <p className="font-semibold text-neutral-900" data-testid={`goal-current-${goal.id}`}>
-                              ₦{parseFloat(goal.currentAmount).toLocaleString()}
+                              ₦{parseFloat(goal.currentAmount || '0').toLocaleString()}
                             </p>
                           </div>
                           
                           <Progress value={progress} className="h-2 mb-2" />
                           
                           <div className="flex justify-between text-xs text-neutral-600">
-                            <span>₦{remaining.toLocaleString()} to reach ₦{parseFloat(goal.targetAmount).toLocaleString()} goal</span>
+                            <span>₦{remaining.toLocaleString()} to reach ₦{parseFloat(goal.targetAmount || '0').toLocaleString()} goal</span>
                             <span>{progress.toFixed(1)}%</span>
                           </div>
                         </div>

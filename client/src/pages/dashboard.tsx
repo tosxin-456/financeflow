@@ -11,9 +11,9 @@ import BalanceCard from "@/components/balance-card";
 import QuickActions from "@/components/quick-actions";
 import TransactionList from "@/components/transaction-list";
 import SavingsOverview from "@/components/savings-overview";
-import VirtualCard from "@/components/virtual-card";
+import VirtualCardComponent from "@/components/virtual-card";
 import FloatingActionButton from "@/components/floating-action-button";
-import { type User, type Transaction } from "@shared/schema";
+import { type User, type Transaction, type VirtualCard } from "@shared/schema";
 
 export default function Dashboard() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -56,7 +56,7 @@ export default function Dashboard() {
     },
   });
 
-  const { data: virtualCard } = useQuery({
+  const { data: virtualCard } = useQuery<VirtualCard | null>({
     queryKey: ["/api/cards/virtual"],
     enabled: !!user,
     retry: false,
@@ -140,7 +140,7 @@ export default function Dashboard() {
             </div>
 
             {/* Virtual Card Section */}
-            <VirtualCard card={virtualCard} user={user} />
+            <VirtualCardComponent card={virtualCard} user={user} />
           </div>
         </main>
       </div>

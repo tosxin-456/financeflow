@@ -1,0 +1,667 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasiri - African Fintech Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    'tasiri-orange': '#FF6B35',
+                    'tasiri-green': '#2ECC71',
+                    'tasiri-purple': '#8E44AD',
+                    'tasiri-blue': '#3498DB',
+                    'african-gold': '#F1C40F',
+                    'neutral-50': '#F8F9FA',
+                    'neutral-100': '#E9ECEF',
+                    'neutral-600': '#6C757D',
+                    'neutral-900': '#212529',
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="font-inter bg-neutral-50 text-neutral-900">
+    <!-- @COMPONENT: MobileNavigation -->
+    <div class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 lg:hidden">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-gradient-to-br from-tasiri-orange to-african-gold rounded-lg flex items-center justify-center">
+                    <i class="fas fa-wallet text-white text-sm"></i>
+                </div>
+                <span class="font-semibold text-lg">Tasiri</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="relative" data-event="click:showNotifications">
+                    <i class="fas fa-bell text-neutral-600 text-lg"></i>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-tasiri-orange rounded-full"></span>
+                </button>
+                <button data-event="click:showProfile">
+                    <!-- Profile image with African pattern background -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=100&h=100&fit=crop&crop=face" 
+                         alt="User profile" class="w-8 h-8 rounded-full object-cover" data-mock-image="true" />
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MobileNavigation -->
+
+    <!-- @COMPONENT: Sidebar [Desktop Navigation] -->
+    <div class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col">
+        <div class="flex flex-col flex-grow bg-white border-r border-neutral-100 pt-5 pb-4 overflow-y-auto">
+            <div class="flex items-center flex-shrink-0 px-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-tasiri-orange to-african-gold rounded-xl flex items-center justify-center">
+                    <i class="fas fa-wallet text-white text-lg"></i>
+                </div>
+                <span class="ml-3 text-2xl font-bold text-neutral-900">Tasiri</span>
+            </div>
+            <nav class="mt-8 flex-1 px-4 space-y-2">
+                <a href="#" class="bg-tasiri-orange text-white group flex items-center px-4 py-3 text-sm font-medium rounded-xl">
+                    <i class="fas fa-home mr-3 text-lg"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-exchange-alt mr-3 text-lg"></i>
+                    Transfers
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-receipt mr-3 text-lg"></i>
+                    Bills & Payments
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-piggy-bank mr-3 text-lg"></i>
+                    Savings & Investments
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-credit-card mr-3 text-lg"></i>
+                    Cards
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-users mr-3 text-lg"></i>
+                    Group Savings (Ajo)
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-comments mr-3 text-lg"></i>
+                    Messages
+                </a>
+                <a href="#" class="text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-colors">
+                    <i class="fas fa-store mr-3 text-lg"></i>
+                    Merchant Tools
+                </a>
+            </nav>
+            <div class="flex-shrink-0 px-4">
+                <div class="flex items-center p-4 bg-gradient-to-r from-tasiri-purple to-tasiri-blue rounded-xl text-white">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">Your account is secured</p>
+                        <p class="text-xs opacity-90">with 256-bit encryption</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Sidebar -->
+
+    <!-- @COMPONENT: MainContent -->
+    <div class="lg:pl-72 flex flex-col flex-1">
+        <main class="flex-1 pt-16 lg:pt-0">
+            <div class="py-6 px-4 sm:px-6 lg:px-8">
+                <!-- Welcome Section -->
+                <div class="mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold text-neutral-900" data-bind="user.greeting">Good morning, Kwame! 👋</h1>
+                            <p class="mt-1 text-sm text-neutral-600">Welcome back to your financial dashboard</p>
+                        </div>
+                        <div class="mt-4 sm:mt-0 flex space-x-3">
+                            <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-tasiri-orange hover:bg-orange-600 transition-colors" data-event="click:quickSend">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Quick Send
+                            </button>
+                            <button class="inline-flex items-center px-4 py-2 border border-neutral-300 text-sm font-medium rounded-lg text-neutral-700 bg-white hover:bg-neutral-50 transition-colors" data-event="click:requestMoney">
+                                <i class="fas fa-hand-holding-usd mr-2"></i>
+                                Request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balance Cards -->
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+                    <!-- Main Balance Card -->
+                    <div class="relative bg-gradient-to-br from-tasiri-orange via-orange-500 to-african-gold rounded-2xl p-6 text-white overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 opacity-10">
+                            <i class="fas fa-wallet text-6xl"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="text-orange-100 text-sm font-medium">Main Balance</p>
+                            <div class="flex items-baseline mt-2">
+                                <span class="text-3xl font-bold" data-bind="user.mainBalance">₦125,450.00</span>
+                                <button class="ml-2 p-1 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors" data-event="click:toggleBalanceVisibility">
+                                    <i class="fas fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center mt-3">
+                                <i class="fas fa-arrow-up text-green-300 text-xs"></i>
+                                <span class="text-green-300 text-xs ml-1">+12.5% this month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Balance Card -->
+                    <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-neutral-600 text-sm font-medium">Total Savings</p>
+                                <p class="text-2xl font-bold text-neutral-900 mt-2" data-bind="user.savingsBalance">₦45,230.50</p>
+                                <div class="flex items-center mt-2">
+                                    <div class="w-3 h-3 bg-tasiri-green rounded-full"></div>
+                                    <span class="text-tasiri-green text-xs ml-2 font-medium">5.2% APY</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-tasiri-green bg-opacity-10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-piggy-bank text-tasiri-green text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Balance Card -->
+                    <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-neutral-600 text-sm font-medium">Investments</p>
+                                <p class="text-2xl font-bold text-neutral-900 mt-2" data-bind="user.investmentBalance">₦78,920.00</p>
+                                <div class="flex items-center mt-2">
+                                    <i class="fas fa-arrow-up text-tasiri-green text-xs"></i>
+                                    <span class="text-tasiri-green text-xs ml-1 font-medium">+8.7% return</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-tasiri-purple bg-opacity-10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-chart-line text-tasiri-purple text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm mb-8">
+                    <h2 class="text-lg font-semibold text-neutral-900 mb-4">Quick Actions</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <button class="flex flex-col items-center p-4 rounded-xl border border-neutral-100 hover:border-tasiri-orange hover:bg-orange-50 transition-colors group" data-event="click:sendMoney">
+                            <div class="w-12 h-12 bg-tasiri-orange bg-opacity-10 group-hover:bg-tasiri-orange group-hover:bg-opacity-20 rounded-xl flex items-center justify-center mb-3 transition-colors">
+                                <i class="fas fa-paper-plane text-tasiri-orange text-lg"></i>
+                            </div>
+                            <span class="text-sm font-medium text-neutral-900">Send Money</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 rounded-xl border border-neutral-100 hover:border-tasiri-green hover:bg-green-50 transition-colors group" data-event="click:receiveMoney">
+                            <div class="w-12 h-12 bg-tasiri-green bg-opacity-10 group-hover:bg-tasiri-green group-hover:bg-opacity-20 rounded-xl flex items-center justify-center mb-3 transition-colors">
+                                <i class="fas fa-qrcode text-tasiri-green text-lg"></i>
+                            </div>
+                            <span class="text-sm font-medium text-neutral-900">Receive</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 rounded-xl border border-neutral-100 hover:border-tasiri-blue hover:bg-blue-50 transition-colors group" data-event="click:payBills">
+                            <div class="w-12 h-12 bg-tasiri-blue bg-opacity-10 group-hover:bg-tasiri-blue group-hover:bg-opacity-20 rounded-xl flex items-center justify-center mb-3 transition-colors">
+                                <i class="fas fa-receipt text-tasiri-blue text-lg"></i>
+                            </div>
+                            <span class="text-sm font-medium text-neutral-900">Pay Bills</span>
+                        </button>
+
+                        <button class="flex flex-col items-center p-4 rounded-xl border border-neutral-100 hover:border-tasiri-purple hover:bg-purple-50 transition-colors group" data-event="click:topUp">
+                            <div class="w-12 h-12 bg-tasiri-purple bg-opacity-10 group-hover:bg-tasiri-purple group-hover:bg-opacity-20 rounded-xl flex items-center justify-center mb-3 transition-colors">
+                                <i class="fas fa-mobile-alt text-tasiri-purple text-lg"></i>
+                            </div>
+                            <span class="text-sm font-medium text-neutral-900">Top Up</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions & Savings Overview -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Recent Transactions -->
+                    <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-semibold text-neutral-900">Recent Transactions</h2>
+                            <button class="text-tasiri-orange text-sm font-medium hover:underline" data-event="click:viewAllTransactions">
+                                View All
+                            </button>
+                        </div>
+                        
+                        <!-- @MAP: recentTransactions.map(transaction => ( -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer" data-event="click:viewTransaction">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-tasiri-green bg-opacity-10 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-arrow-down text-tasiri-green"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-neutral-900" data-bind="transaction.description">Money received from Ada</p>
+                                        <p class="text-xs text-neutral-600" data-bind="transaction.timestamp">Today, 2:30 PM</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-tasiri-green" data-bind="transaction.amount">+₦15,000.00</p>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                        Completed
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer" data-event="click:viewTransaction">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-tasiri-orange bg-opacity-10 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-arrow-up text-tasiri-orange"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-neutral-900" data-bind="transaction.description">Sent to Kojo Mensah</p>
+                                        <p class="text-xs text-neutral-600" data-bind="transaction.timestamp">Yesterday, 11:15 AM</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-neutral-900" data-bind="transaction.amount">-₦5,500.00</p>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                        Completed
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer" data-event="click:viewTransaction">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-tasiri-blue bg-opacity-10 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-bolt text-tasiri-blue"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-neutral-900" data-bind="transaction.description">Electricity Bill Payment</p>
+                                        <p class="text-xs text-neutral-600" data-bind="transaction.timestamp">Jan 15, 9:45 AM</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-neutral-900" data-bind="transaction.amount">-₦8,200.00</p>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                        Completed
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 transition-colors cursor-pointer" data-event="click:viewTransaction">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-tasiri-purple bg-opacity-10 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-mobile-alt text-tasiri-purple"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-neutral-900" data-bind="transaction.description">Airtime Purchase</p>
+                                        <p class="text-xs text-neutral-600" data-bind="transaction.timestamp">Jan 14, 6:20 PM</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-neutral-900" data-bind="transaction.amount">-₦2,000.00</p>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800">
+                                        Completed
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <!-- Savings & Investments Overview -->
+                    <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-semibold text-neutral-900">Savings & Investments</h2>
+                            <button class="text-tasiri-orange text-sm font-medium hover:underline" data-event="click:manageSavings">
+                                Manage
+                            </button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Personal Savings -->
+                            <div class="p-4 border border-neutral-100 rounded-xl">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 bg-tasiri-green bg-opacity-10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-piggy-bank text-tasiri-green text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Personal Savings</p>
+                                            <p class="text-xs text-neutral-600">5.2% APY</p>
+                                        </div>
+                                    </div>
+                                    <p class="font-semibold text-neutral-900" data-bind="savings.personal">₦32,450.00</p>
+                                </div>
+                                <div class="w-full bg-neutral-100 rounded-full h-2">
+                                    <div class="bg-tasiri-green h-2 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <p class="text-xs text-neutral-600 mt-2">₦17,550 to reach ₦50,000 goal</p>
+                            </div>
+
+                            <!-- Group Savings (Ajo) -->
+                            <div class="p-4 border border-neutral-100 rounded-xl">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 bg-african-gold bg-opacity-10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-users text-african-gold text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Family Ajo Group</p>
+                                            <p class="text-xs text-neutral-600">Monthly contribution</p>
+                                        </div>
+                                    </div>
+                                    <p class="font-semibold text-neutral-900" data-bind="savings.ajo">₦12,780.50</p>
+                                </div>
+                                <div class="flex items-center justify-between text-xs text-neutral-600">
+                                    <span>Next contribution: Jan 25</span>
+                                    <span class="text-african-gold font-medium">₦5,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Investment Portfolio -->
+                            <div class="p-4 border border-neutral-100 rounded-xl">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-8 h-8 bg-tasiri-purple bg-opacity-10 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-chart-line text-tasiri-purple text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Investment Portfolio</p>
+                                            <p class="text-xs text-neutral-600">Diversified fund</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold text-neutral-900" data-bind="investments.total">₦78,920.00</p>
+                                        <p class="text-xs text-tasiri-green">+8.7% return</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2 text-xs">
+                                    <span class="px-2 py-1 bg-tasiri-blue bg-opacity-10 text-tasiri-blue rounded-md">Stocks 40%</span>
+                                    <span class="px-2 py-1 bg-tasiri-green bg-opacity-10 text-tasiri-green rounded-md">Bonds 35%</span>
+                                    <span class="px-2 py-1 bg-tasiri-purple bg-opacity-10 text-tasiri-purple rounded-md">REITs 25%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards & Benefits Section -->
+                <div class="mt-8 bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                    <h2 class="text-lg font-semibold text-neutral-900 mb-6">Your Cards & Benefits</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Virtual Card -->
+                        <div class="relative">
+                            <!-- African-inspired geometric pattern background -->
+                            <div class="w-full h-48 bg-gradient-to-br from-tasiri-orange via-orange-500 to-african-gold rounded-2xl p-6 text-white relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-10">
+                                    <svg viewBox="0 0 400 200" class="w-full h-full">
+                                        <pattern id="african-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <polygon points="20,0 40,20 20,40 0,20" fill="white"/>
+                                        </pattern>
+                                        <rect width="400" height="200" fill="url(#african-pattern)"/>
+                                    </svg>
+                                </div>
+                                
+                                <div class="relative z-10">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="text-orange-100 text-sm">Virtual Card</p>
+                                            <p class="text-white font-semibold mt-1">Tasiri Mastercard</p>
+                                        </div>
+                                        <i class="fab fa-cc-mastercard text-3xl text-white"></i>
+                                    </div>
+                                    
+                                    <div class="mt-8">
+                                        <p class="text-white text-lg font-mono tracking-wider" data-bind="card.number">•••• •••• •••• 4829</p>
+                                        <div class="flex justify-between mt-4">
+                                            <div>
+                                                <p class="text-orange-100 text-xs">Cardholder</p>
+                                                <p class="text-white text-sm font-medium" data-bind="user.name">KWAME ASANTE</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-orange-100 text-xs">Expires</p>
+                                                <p class="text-white text-sm font-medium" data-bind="card.expiry">12/27</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 flex space-x-3">
+                                <button class="flex-1 py-2 px-4 bg-tasiri-orange text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition-colors" data-event="click:manageCard">
+                                    Manage Card
+                                </button>
+                                <button class="flex-1 py-2 px-4 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-50 transition-colors" data-event="click:orderPhysical">
+                                    Order Physical
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Benefits & Rewards -->
+                        <div>
+                            <h3 class="font-semibold text-neutral-900 mb-4">This Month's Benefits</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-tasiri-green bg-opacity-5 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-tasiri-green bg-opacity-10 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-coins text-tasiri-green"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Cashback Earned</p>
+                                            <p class="text-xs text-neutral-600">From transactions</p>
+                                        </div>
+                                    </div>
+                                    <p class="font-semibold text-tasiri-green" data-bind="rewards.cashback">₦1,240</p>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-tasiri-blue bg-opacity-5 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-tasiri-blue bg-opacity-10 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-gift text-tasiri-blue"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Reward Points</p>
+                                            <p class="text-xs text-neutral-600">Available to redeem</p>
+                                        </div>
+                                    </div>
+                                    <p class="font-semibold text-tasiri-blue" data-bind="rewards.points">8,450 pts</p>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 bg-african-gold bg-opacity-5 rounded-xl">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-african-gold bg-opacity-10 rounded-xl flex items-center justify-center">
+                                            <i class="fas fa-star text-african-gold"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-neutral-900">Loyalty Tier</p>
+                                            <p class="text-xs text-neutral-600">Gold Member</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-african-gold bg-opacity-20 text-african-gold text-xs font-medium rounded-full">
+                                        Premium
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button class="w-full mt-4 py-2 px-4 border border-tasiri-orange text-tasiri-orange rounded-lg text-sm font-medium hover:bg-orange-50 transition-colors" data-event="click:viewAllRewards">
+                                View All Rewards
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- @END_COMPONENT: MainContent -->
+
+    <!-- @COMPONENT: BottomNavigation [Mobile Only] -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-100 lg:hidden">
+        <div class="grid grid-cols-5 py-2">
+            <button class="flex flex-col items-center py-2 px-1 text-tasiri-orange" data-event="click:goHome">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs font-medium">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-1 text-neutral-600" data-event="click:goTransfers">
+                <i class="fas fa-exchange-alt text-xl mb-1"></i>
+                <span class="text-xs">Transfer</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-1 text-neutral-600" data-event="click:goSavings">
+                <i class="fas fa-piggy-bank text-xl mb-1"></i>
+                <span class="text-xs">Savings</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-1 text-neutral-600" data-event="click:goMessages">
+                <i class="fas fa-comments text-xl mb-1"></i>
+                <span class="text-xs">Messages</span>
+                <div class="absolute top-1 right-1 w-2 h-2 bg-tasiri-orange rounded-full"></div>
+            </button>
+            <button class="flex flex-col items-center py-2 px-1 text-neutral-600" data-event="click:goProfile">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: BottomNavigation -->
+
+    <!-- @COMPONENT: FloatingActionButton [Quick Actions] -->
+    <div class="fixed bottom-20 right-4 lg:bottom-6 lg:right-6">
+        <div class="relative">
+            <button id="fab-main" class="w-14 h-14 bg-gradient-to-r from-tasiri-orange to-african-gold text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center" data-event="click:toggleQuickActions">
+                <i class="fas fa-plus text-xl"></i>
+            </button>
+            
+            <!-- Quick Action Menu (Initially Hidden) -->
+            <div id="fab-menu" class="absolute bottom-16 right-0 hidden space-y-3">
+                <button class="w-12 h-12 bg-white text-tasiri-orange rounded-full shadow-lg border border-neutral-100 hover:shadow-xl transition-all duration-200 flex items-center justify-center" data-event="click:scanQR">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+                <button class="w-12 h-12 bg-white text-tasiri-green rounded-full shadow-lg border border-neutral-100 hover:shadow-xl transition-all duration-200 flex items-center justify-center" data-event="click:requestMoney">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </button>
+                <button class="w-12 h-12 bg-white text-tasiri-blue rounded-full shadow-lg border border-neutral-100 hover:shadow-xl transition-all duration-200 flex items-center justify-center" data-event="click:payContact">
+                    <i class="fas fa-user-friends"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+    (function() {
+        // TODO: Implement Replit Auth integration for user authentication
+        // TODO: Implement PostgreSQL database connections for user data and transactions
+        // TODO: Implement proper error handling and loading states
+        // TODO: Add toast notifications for user feedback
+        
+        // Mock balance visibility toggle
+        let balanceVisible = true;
+        const toggleBalanceVisibility = () => {
+            const balanceElements = document.querySelectorAll('[data-bind*="Balance"]');
+            balanceElements.forEach(el => {
+                if (balanceVisible) {
+                    el.textContent = '••••••••';
+                } else {
+                    // Reset to original values (would come from API in real implementation)
+                    if (el.getAttribute('data-bind') === 'user.mainBalance') {
+                        el.textContent = '₦125,450.00';
+                    }
+                    // Add other balance resets as needed
+                }
+            });
+            balanceVisible = !balanceVisible;
+        };
+
+        // Floating Action Button Menu
+        const fabMain = document.getElementById('fab-main');
+        const fabMenu = document.getElementById('fab-menu');
+        let fabMenuOpen = false;
+
+        if (fabMain && fabMenu) {
+            fabMain.addEventListener('click', () => {
+                fabMenuOpen = !fabMenuOpen;
+                if (fabMenuOpen) {
+                    fabMenu.classList.remove('hidden');
+                    fabMain.querySelector('i').className = 'fas fa-times text-xl';
+                } else {
+                    fabMenu.classList.add('hidden');
+                    fabMain.querySelector('i').className = 'fas fa-plus text-xl';
+                }
+            });
+        }
+
+        // Add click handlers for mock interactions
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('[data-event]');
+            if (!target) return;
+
+            const event = target.getAttribute('data-event');
+            console.log(`Mock interaction: ${event}`);
+            
+            // Handle specific events
+            switch (event.split(':')[1]) {
+                case 'toggleBalanceVisibility':
+                    toggleBalanceVisibility();
+                    break;
+                case 'quickSend':
+                case 'sendMoney':
+                    console.log('Would open send money modal');
+                    break;
+                case 'requestMoney':
+                    console.log('Would open request money modal');
+                    break;
+                case 'payBills':
+                    console.log('Would navigate to bills payment');
+                    break;
+                case 'topUp':
+                    console.log('Would open airtime/data top-up');
+                    break;
+                case 'scanQR':
+                    console.log('Would open QR code scanner');
+                    break;
+                default:
+                    console.log(`Mock interaction: ${event}`);
+            }
+        });
+
+        // Add loading states simulation
+        const simulateLoading = (element, duration = 1000) => {
+            element.style.opacity = '0.6';
+            element.style.pointerEvents = 'none';
+            setTimeout(() => {
+                element.style.opacity = '1';
+                element.style.pointerEvents = 'auto';
+            }, duration);
+        };
+
+        // Mock notification system
+        const showNotification = (message, type = 'success') => {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-tasiri-green text-white' :
+                type === 'error' ? 'bg-red-500 text-white' :
+                'bg-tasiri-blue text-white'
+            }`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        };
+
+        console.log('Tasiri Fintech Platform initialized');
+        console.log('This is a design mockup - business logic and API integrations need to be implemented');
+    })();
+    </script>
+</body>
+</html>
